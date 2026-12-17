@@ -1,6 +1,6 @@
 [project]
 name = "trollflow2-image"
-version = "0.1.1"
+version = "0.1.2"
 description = "trollflow2 instance"
 readme = "README.md"
 requires-python = ">=3.13"
@@ -29,3 +29,6 @@ dependencies = [
     "python-geotiepoints",
     "trollflow2>=0.18.0"
 ]
+
+[tool.uv.sources]
+satpy = { git = "https://github.com/pytroll/satpy.git", branch = "main" }
