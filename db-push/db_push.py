@@ -1,16 +1,16 @@
-import os
-import sys
 import argparse
 import datetime
 import logging
+import os
+import sys
 from contextlib import closing
 
-import yaml
-from yaml import BaseLoader
 import psycopg2
 import rasterio
-from trollsift import parse
+import yaml
 from posttroll.subscriber import create_subscriber_from_dict_config
+from trollsift import parse
+from yaml import BaseLoader
 
 _LOGGER = logging.getLogger("db-push")
 logging.basicConfig(level=logging.INFO)
@@ -24,7 +24,7 @@ def main(args=None):
         pattern = trollflow_config['product_list']['fname_pattern']
         config = read_yaml_config(parsed_args.config_file)
     except Exception as exc:
-        _LOGGER.error(f"Failed to load configurations: {str(exc)}")
+        _LOGGER.error(f"Failed to load configurations: {exc!s}")
         sys.exit(1)
 
     if parsed_args.files:
@@ -183,7 +183,7 @@ def collect_metadata_from_tiff(input_file: str):
             return img_time, geom_wkt, srid
 
     except Exception as ex:
-        _LOGGER.exception(f"Cannot collect info from file {input_file}. Exception: {str(ex)}")
+        _LOGGER.exception(f"Cannot collect info from file {input_file}. Exception: {ex!s}")
         return None, None
 
 
@@ -205,14 +205,12 @@ def insert_into_db(conn: psycopg2.extensions.connection,
     insert_query = f"""
         INSERT INTO {table} (filename, product_name, time, geom) 
         VALUES (
-            %s, %s, %s, 
-            ST_ConcaveHull(
+            %s, %s, %s,
+            ST_ConvexHull(
                 ST_Transform(
-                    ST_SetSRID(ST_GeomFromText(%s), %s), 
+                    ST_SetSRID(ST_GeomFromText(%s), %s),
                     3575
-                ), 
-                0.95, -- Target percent: tweak this between 0.90 and 0.99 if needed
-                false -- Do not allow interior holes
+                )
             )
         );
     """
@@ -228,7 +226,7 @@ def insert_into_db(conn: psycopg2.extensions.connection,
                 inserted = True
             conn.commit()
     except psycopg2.Error as e:
-        _LOGGER.error(f"Database error during insert: {str(e)}")
+        _LOGGER.error(f"Database error during insert: {e!s}")
         conn.rollback()
 
     return inserted
