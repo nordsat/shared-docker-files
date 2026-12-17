@@ -1996,8 +1996,8 @@ wheels = [
 
 [[package]]
 name = "satpy"
-version = "0.60.1.dev773+g114b33424"
-source = { git = "https://github.com/pytroll/satpy.git?branch=main#114b3342436fb7a1686ffc63ed60d3439a9f64f5" }
+version = "0.60.0"
+source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "dask", extra = ["array"] },
     { name = "donfig" },
@@ -2016,6 +2016,10 @@ dependencies = [
     { name = "universal-pathlib" },
     { name = "xarray" },
     { name = "zarr" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/ed/54/145f0100a15d56dd09a3fea7bec210ca1876a288093bd2c1c459246eb397/satpy-0.60.0.tar.gz", hash = "sha256:618af895696247b048f27ed58588eb581593ee164a72db6aa5b368c783ddddb1", size = 1547440, upload-time = "2026-03-04T14:53:35.565Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/4b/ca/5b49d8f31838581c1a6f75a04a66242a9be263726b8cd95e62a316ea0978/satpy-0.60.0-py3-none-any.whl", hash = "sha256:0ac0544f7464e294cf3f87b5568c6bbbb6432dedbe6b4bf430a2390494830da3", size = 1922026, upload-time = "2026-03-04T14:53:33.612Z" },
 ]
 
 [[package]]
@@ -2230,7 +2234,7 @@ requires-dist = [
     { name = "rasterio" },
     { name = "rioxarray" },
     { name = "s3fs" },
-    { name = "satpy", git = "https://github.com/pytroll/satpy.git?branch=main" },
+    { name = "satpy" },
     { name = "scipy" },
     { name = "scp" },
     { name = "shapely" },

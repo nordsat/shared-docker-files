@@ -30,5 +30,3 @@ dependencies = [
     "trollflow2>=0.18.0"
 ]
 
-[tool.uv.sources]
-satpy = { git = "https://github.com/pytroll/satpy.git", branch = "main" }
