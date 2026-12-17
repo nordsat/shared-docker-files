@@ -1948,8 +1948,8 @@ wheels = [
 
 [[package]]
 name = "sat-wms"
-version = "0.1.dev108+gd62930872"
-source = { git = "https://github.com/mraspaud/sat-wms?rev=main#d629308724f00479ec738f2d51294d1d8471eaa2" }
+version = "0.1.dev111+gf0e08e29c"
+source = { git = "https://github.com/mraspaud/sat-wms?rev=main#f0e08e29c2a750efe47588b9e5219e7b29d75e5e" }
 dependencies = [
     { name = "async-lru" },
     { name = "donfig" },
